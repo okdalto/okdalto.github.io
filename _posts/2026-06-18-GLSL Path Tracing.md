@@ -18,7 +18,7 @@ redirect_from:
 <figcaption markdown="span">이 글에서 뜯어볼 GLSL path tracer로 렌더링한 결과. 공간을 접어 만든 금속 fractal이 환경을 비추고, thin lens 카메라가 얕은 피사계 심도를 만든다. 전체 코드는 [Shadertoy](https://www.shadertoy.com/view/dstyzH)에서 직접 돌려볼 수 있다.</figcaption>
 </figure>
 
-[빛과 렌더링](/생각/빛과-렌더링/)에서는 빛이 물질과 어떻게 상호작용하는지를 물리적으로 살펴봤고, [Volume Rendering, Path Tracing 버전](/작업/Volume-Rendering-%28Path-Tracing%29/)에서는 그 빛을 매질 속에서 Monte Carlo 방식으로 추적하는 방법을 다뤘다. 이번 글에서는 매질이 아니라 표면(surface)을 다룬다. SDF로 정의된 장면에 빛을 쏘고, 표면에서 반사·확산되는 광선을 끝까지 따라가 한 장의 이미지를 만들어내는 GLSL Path Tracer를 처음부터 끝까지 뜯어보자.
+[빛과 렌더링](/thoughts/light-and-rendering/)에서는 빛이 물질과 어떻게 상호작용하는지를 물리적으로 살펴봤고, [Volume Rendering, Path Tracing 버전](/work/volume-rendering-path-tracing/)에서는 그 빛을 매질 속에서 Monte Carlo 방식으로 추적하는 방법을 다뤘다. 이번 글에서는 매질이 아니라 표면(surface)을 다룬다. SDF로 정의된 장면에 빛을 쏘고, 표면에서 반사·확산되는 광선을 끝까지 따라가 한 장의 이미지를 만들어내는 GLSL Path Tracer를 처음부터 끝까지 뜯어보자.
 
 ## 렌더링 방정식 ##
 
@@ -35,7 +35,7 @@ $$L_o(\mathbf{p}, \omega_o) = L_e(\mathbf{p}, \omega_o) + \int_{\Omega} f_r(\mat
 
 문제는 우변의 $L_i$ 안에 다시 똑같은 적분이 들어있다는 점이다. 한 점에 들어오는 빛은 다른 표면에서 나간 빛이고, 그 빛은 또 다른 표면에서 온 빛이다. 이 재귀를 닫힌 형태로 푸는 것은 불가능하다.
 
-그래서 [볼륨 렌더링 글](/작업/Volume-Rendering-%28Path-Tracing%29/)에서와 똑같은 전략을 쓴다. 반구 전체를 적분하는 대신, 방향을 무작위로 하나 골라 빛을 따라가고, 그것을 여러 번 반복해 평균낸다. Monte Carlo 적분이다.
+그래서 [볼륨 렌더링 글](/work/volume-rendering-path-tracing/)에서와 똑같은 전략을 쓴다. 반구 전체를 적분하는 대신, 방향을 무작위로 하나 골라 빛을 따라가고, 그것을 여러 번 반복해 평균낸다. Monte Carlo 적분이다.
 
 $$L_o \approx L_e + \frac{1}{N}\sum_{k=1}^{N} \frac{f_r\, L_i\, (\omega_i \cdot \mathbf{n})}{p(\omega_i)}$$
 
@@ -206,7 +206,7 @@ normal vector가 ray와 같은 쪽을 보고 있으면 뒤집어 항상 ray를 �
 
 ## Fresnel과 재질 ##
 
-표면에 닿은 빛이 반사될지 확산될지를 결정하는 것이 재질이다. [빛과 렌더링](/생각/빛과-렌더링/)에서 다뤘듯, 매질의 경계에서 빛이 얼마나 반사되는가는 굴절률(IOR)로 정해지고, 그 비율은 보는 각도에 따라 달라진다. 정면에서 볼 때의 반사율 $F_0$는 다음과 같다.
+표면에 닿은 빛이 반사될지 확산될지를 결정하는 것이 재질이다. [빛과 렌더링](/thoughts/light-and-rendering/)에서 다뤘듯, 매질의 경계에서 빛이 얼마나 반사되는가는 굴절률(IOR)로 정해지고, 그 비율은 보는 각도에 따라 달라진다. 정면에서 볼 때의 반사율 $F_0$는 다음과 같다.
 
 $$F_0 = \left(\frac{n_1 - n_2}{n_1 + n_2}\right)^2$$
 
@@ -343,4 +343,4 @@ else
 
 코드를 한 바퀴 돌고 나면 path tracing의 골격이 그대로 보인다. 빛을 거꾸로(카메라에서 장면으로) 쏘고, 표면에 닿을 때마다 Fresnel로 specular/diffuse를 확률적으로 갈라 한 방향만 따라가며, 그 선택의 확률로 보정한 throughput을 곱해 나가다, environment map에서 빛을 받아오거나 Russian Roulette으로 끝낸다. 그리고 noisy한 결과를 프레임마다 쌓아 평균낸다.
 
-[빛과 렌더링](/생각/빛과-렌더링/)에서 다룬 물리가 이 쉐이더 안에서 그대로 코드가 된다. 닫힌 형태로 풀 수 없는 렌더링 방정식을 Monte Carlo 표본추출과 누적 평균으로 근사하는 것이 path tracing의 핵심이다.
+[빛과 렌더링](/thoughts/light-and-rendering/)에서 다룬 물리가 이 쉐이더 안에서 그대로 코드가 된다. 닫힌 형태로 풀 수 없는 렌더링 방정식을 Monte Carlo 표본추출과 누적 평균으로 근사하는 것이 path tracing의 핵심이다.
