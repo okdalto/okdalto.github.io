@@ -9,6 +9,8 @@ tags:
   - volumetric
   - cloud
 ref: volume-rendering-path-tracing
+redirect_from:
+  - "/작업/Volume-Rendering-(Path-Tracing)/"
 ---
 ![이미지](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-12-21-Volume%20Rendering%20(Path%20Tracing)/volume_rendering.jpg?raw=true)
 

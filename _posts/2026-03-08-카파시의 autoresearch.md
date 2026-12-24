@@ -8,6 +8,8 @@ tags:
   - AI
   - 개발
 ref: karpathy-autoresearch
+redirect_from:
+  - "/생각/카파시의-autoresearch/"
 ---
 > 2026년 3월에 인스타 스토리에 쓴 글을 옮겨왔습니다.
 

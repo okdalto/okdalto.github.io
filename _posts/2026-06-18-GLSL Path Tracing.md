@@ -9,6 +9,8 @@ tags:
   - path tracing
   - GLSL
 ref: glsl-path-tracing
+redirect_from:
+  - "/작업/GLSL-Path-Tracing/"
 ---
 
 <figure>
