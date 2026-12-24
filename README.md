@@ -24,6 +24,6 @@ GitHub Pages builds the site when `master` changes. There is no Gemfile in the r
 
 Posts published before July 2026 used long Korean addresses. `jekyll-redirect-from` forwards those to the current ones, so keep the `redirect_from` lines.
 
-## Licence
+## License
 
-No licence has been set for the posts, images or code. Figures with a source in their caption belong to the source named there.
+No license has been set for the posts, images or code. Figures with a source in their caption belong to the source named there.
