@@ -1,0 +1,122 @@
+# /projects/ 와 /en/projects/ 에 나오는 목록 (레이아웃: _layouts/projects.html)
+# name은 GitHub 저장소 이름 그대로. links의 ko/en은 링크 글자, url_en은 영어판 주소가 다를 때만.
+
+- title:
+    ko: 뉴럴 네트워크 시각화
+    en: Neural Network Visualization
+  projects:
+    - name: GPT-Visualizer
+      year: 2026
+      ko: 4블록짜리 작은 GPT가 글자를 하나씩 생성하는 동안의 행렬 연산을 단계별로 보여 주는 3D 애니메이션. Python + OpenGL
+      en: 3D animation of the matrix operations inside a small 4-block GPT as it generates text one character at a time. Python + OpenGL
+    - name: Conv-Visualizer
+      year: 2024
+      ko: 직접 그린 숫자를 CNN이 분류하는 과정을 합성곱부터 한 단계씩 보여 주는 3D 애니메이션. Processing + OpenGL
+      en: 3D animation that walks through how a CNN classifies a digit you draw, one step at a time. Processing + OpenGL
+      links:
+        - ko: 제작기
+          en: making-of
+          url: /work/neural-network-visualization/
+          url_en: /en/neural-network-visualization/
+        - ko: 영상
+          en: video
+          url: https://www.youtube.com/watch?v=gqsYY4LKwFI
+    - name: CNN-Visualizer
+      year: 2023
+      ko: 직접 그린 숫자가 CNN의 모든 층을 지나는 모습을 한 화면에 보여 주는 스케치. Processing
+      en: Sketch that shows a digit you draw passing through every layer of a CNN at once. Processing
+      links:
+        - ko: 영상
+          en: video
+          url: https://www.youtube.com/watch?v=enjnRVUoH9g
+    - name: VisualizeMNIST
+      year: 2019
+      ko: 직접 그린 숫자를 작은 MLP가 실시간으로 알아보는 과정을 3D로 보여 주는 스케치. Processing
+      en: Sketch that shows a small MLP recognizing a digit you draw, in 3D and in real time. Processing
+      links:
+        - ko: 웹 데모
+          en: web demo
+          url: https://okdalto.github.io/VisualizeMNIST_web/
+        - ko: 영상
+          en: video
+          url: https://youtu.be/WQYCK1YpsjE
+
+- title:
+    ko: 실장님
+    en: Siljangnim
+  projects:
+    - name: siljangnim
+      year: 2026
+      ko: 말로 설명하면 에이전트가 실시간 비주얼을 만들고 고쳐 주는 크리에이티브 코딩 스튜디오
+      en: A creative coding studio run by an agent. Describe a live visual, then reshape it in conversation
+      links:
+        - ko: 웹에서 써 보기
+          en: try it in the browser
+          url: https://siljangnim.vercel.app
+    - name: siljangnim-remix-lab
+      year: 2026
+      ko: 실장님 쇼츠에 나온 실험을 내려받아 직접 실행하고 바꿔 볼 수 있는 코드
+      en: Source for the experiments in the Siljangnim Shorts, to run and remix
+
+- title:
+    ko: ComfyUI 노드
+    en: ComfyUI Nodes
+  projects:
+    - name: ComfyUI-VideoMaMa
+      year: 2026
+      ko: 마스크를 조건으로 쓰는 비디오 매팅 모델 VideoMaMa
+      en: VideoMaMa, video matting guided by a mask
+    - name: ComfyUI-Video-As-Prompt
+      year: 2026
+      ko: 참조 영상으로 영상 생성을 제어하는 Video-As-Prompt의 Wan 버전
+      en: The Wan version of Video-As-Prompt, video generation controlled by a reference video
+    - name: ComfyUI-Color-Matcher
+      year: 2026
+      ko: 참조 이미지의 색 분포를 이미지나 영상 프레임에 옮기는 노드
+      en: Transfers the color distribution of a reference image to images or video frames
+    - name: ComfyUI-PersonaLive
+      year: 2025
+      ko: 이미지나 영상으로 초상 이미지를 움직이는 PersonaLive
+      en: PersonaLive, portrait animation driven by an image or a video
+    - name: ComfyUI-FlashPortrait
+      year: 2025
+      ko: 구동 영상을 따라 긴 초상 애니메이션을 만드는 FlashPortrait
+      en: FlashPortrait, long portrait animation driven by a video
+    - name: ComfyUI-WithAnyone
+      year: 2025
+      ko: 인물의 신원을 유지하며 이미지를 생성하는 WithAnyone
+      en: WithAnyone, image generation that keeps each person's identity
+    - name: ComfyUI-NTSC
+      year: 2025
+      ko: 이미지와 영상에 NTSC 아날로그 영상 효과를 입히는 노드
+      en: Applies an analog NTSC video effect to images and video
+
+- title:
+    ko: 실험과 연구
+    en: Experiments and Research
+  projects:
+    - name: low-rank-query-limits
+      year: 2026
+      ko: 저랭크 섭동에서 얻은 손실값만으로 평활화된 그래디언트를 어디까지 알 수 있는지를 다룬 Lean 4 증명
+      en: Lean 4 proof of what loss values at low-rank perturbations can tell you about a smoothed gradient
+    - name: like-a-flower-stylegan
+      year: 2024
+      ko: 아이린 〈Like A Flower〉 뮤직비디오에 쓴 StyleGAN2 얼굴 모핑 코드
+      en: StyleGAN2 face morphing code made for IRENE's 'Like A Flower' music video
+      links:
+        - ko: 제작기
+          en: making-of
+          url: /dev/irene-like-a-flower-mv/
+          url_en: /en/irene-like-a-flower-mv/
+    - name: interactive-gan
+      year: 2020
+      ko: 슬라이더로 GAN의 잠재값을 바꾸며 결과를 실시간 OpenGL 화면으로 보는 PyQt 데모
+      en: PyQt demo that lets you move a GAN's latent values with sliders and see the result in real-time OpenGL
+    - name: ray-marching-torch-numpy
+      year: 2020
+      ko: 같은 레이마칭 예제를 NumPy와 PyTorch로 각각 짠 코드
+      en: The same small ray marcher written in NumPy and in PyTorch
+    - name: entd-logo
+      year: 2018
+      ko: 국민대학교 영상디자인학과 아이덴티티 로고 생성 프로그램. Processing
+      en: Generates identity logos for ENTD (영상디자인학과) at Kookmin University. Processing

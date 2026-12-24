@@ -1,0 +1,22 @@
+---
+layout: page
+---
+
+{{ content }}
+{%- assign cur = page.lang | default: 'ko' -%}
+{%- for group in site.data.projects %}
+<h2>{{ group.title[cur] }}</h2>
+<ul>
+  {%- for project in group.projects %}
+  <li>
+    <a href="https://github.com/okdalto/{{ project.name }}">{{ project.name }}</a> ({{ project.year }}): {{ project[cur] }}
+    {%- for link in project.links -%}
+      {%- assign url = link.url -%}
+      {%- if cur == 'en' and link.url_en %}{% assign url = link.url_en %}{% endif -%}
+      {%- if forloop.first %} — {% else %} · {% endif -%}
+      <a href="{{ url | relative_url }}">{{ link[cur] }}</a>
+    {%- endfor %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- endfor %}

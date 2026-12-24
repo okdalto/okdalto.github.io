@@ -12,9 +12,10 @@ Essays, making-of notes for music videos and exhibitions, and technical tutorial
 |---|---|
 | `_posts/` | Korean posts |
 | `_en/` | English translations, named after their `ref` |
-| `_pages/` | About pages and the 404 page |
+| `_pages/` | About and Projects pages, and the 404 page |
 | `_layouts/`, `assets/css/` | The theme |
 | `_data/navigation.yml` | Menu items for each language |
+| `_data/projects.yml` | The list on the Projects pages |
 | `assets/` | Images and video, one folder per post |
 | `CLAUDE.md` | Writing and front matter conventions, in Korean |
 

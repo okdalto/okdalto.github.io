@@ -1,11 +1,15 @@
 ko:
   - title: "Posts"
     url: /
+  - title: "Projects"
+    url: /projects/
   - title: "About"
     url: /about/
 
 en:
   - title: "Posts"
     url: /en/
+  - title: "Projects"
+    url: /en/projects/
   - title: "About"
     url: /en/about/
