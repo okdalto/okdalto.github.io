@@ -8,7 +8,7 @@ tags:
   - art
 ref: neural-network-visualization
 ---
-![main image](https://raw.githubusercontent.com/okdalto/conv_visualizer/refs/heads/main/assets/DSC00115.JPG)
+![main image](https://raw.githubusercontent.com/okdalto/Conv-Visualizer/refs/heads/main/assets/DSC00115.JPG)
 
 [![video](http://img.youtube.com/vi/gqsYY4LKwFI/0.jpg)](http://www.youtube.com/watch?v=gqsYY4LKwFI "CNN(Convolutional Neural Network) Visualization")
 
@@ -91,7 +91,7 @@ Alright, with the computation done, it was time to visualize. The idea was to dr
 
 Once the visualization was finished, feeling pretty proud of myself, I pushed the code to GitHub and shared the video all over the deep learning community. This was back when deep learning was just starting to heat up, and the timing must have been right, because people really liked my visualization. Riding the high, I made a JavaScript version too and put it up on the web. It was a lot of fun.
 
-## [Second Attempt](https://github.com/okdalto/CNN-visualization) ##
+## [Second Attempt](https://github.com/okdalto/CNN-Visualizer) ##
 
 [![Watch the video](https://img.youtube.com/vi/enjnRVUoH9g/0.jpg)](https://www.youtube.com/watch?v=enjnRVUoH9g&t=7s)
 
@@ -163,4 +163,4 @@ And besides, does there have to be a purpose? I had fun the whole time I worked 
 
 ---
 
-You can find the full source code for the piece [here](https://github.com/okdalto/conv_visualizer).
+You can find the full source code for the piece [here](https://github.com/okdalto/Conv-Visualizer).
