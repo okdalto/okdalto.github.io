@@ -39,7 +39,7 @@ redirect_from:
 
 여기서는 Voxel Representation을 사용해 볼륨 형태의 물체를 다룹니다. Voxel은 "Volume"과 "Pixel"의 합성어로, 3D 공간을 격자로 나눠 각 격자(Voxel)가 물리적 특성(밀도, 색상, 투명도 등)을 가집니다. 이를 이용하면 물체 내부의 복잡한 상태를 표현하기 쉽습니다.
 
-![이미지](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/3D_representations.jpg?raw=true)
+![이미지](/assets/2024-11-25%20Volumetric%20rendering/3D_representations.jpg)
 *다양한 Shape representation. 좌측 위부터 시계방향으로 SDF, Voxel, Polygon, Splat.*
 
 ## 빛은 어떻게 표현할까? ##
@@ -75,7 +75,7 @@ redirect_from:
 다음은 위에서 설명한 내용으로 GLSL로 구현된 Volume rendering의 예제입니다. 
 본 코드가 어떻게 동작하는지는 [Shadertoy](https://www.shadertoy.com/view/MfKcWc)에서 확인할 수 있습니다.
 
-![이미지](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/cloud.jpg?raw=true)
+![이미지](/assets/2024-11-25%20Volumetric%20rendering/cloud.jpg)
 *Shadertoy 예제*
 
 

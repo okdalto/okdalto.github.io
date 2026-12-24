@@ -36,7 +36,7 @@ Beyond polygons, there are a variety of approaches:
 
 Here we'll use the Voxel representation to handle volumetric objects. "Voxel" is a portmanteau of "Volume" and "Pixel": you divide 3D space into a grid, and each cell (voxel) carries physical properties such as density, color, and opacity. This makes it easy to represent the complex internal state of an object.
 
-![Various shape representations](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/3D_representations.jpg?raw=true)
+![Various shape representations](/assets/2024-11-25%20Volumetric%20rendering/3D_representations.jpg)
 *Various shape representations. Clockwise from the top left: SDF, Voxel, Polygon, Splat.*
 
 ## How Do We Represent Light? ##
@@ -72,7 +72,7 @@ Clouds exhibit a lot of forward scattering, which produces the bright halo effec
 Below is an example of volume rendering implemented in GLSL using everything described above.
 You can see how this code behaves on [Shadertoy](https://www.shadertoy.com/view/MfKcWc).
 
-![Shadertoy example](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/cloud.jpg?raw=true)
+![Shadertoy example](/assets/2024-11-25%20Volumetric%20rendering/cloud.jpg)
 *The Shadertoy example*
 
 

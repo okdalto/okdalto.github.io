@@ -70,7 +70,7 @@ So how do you interpolate this style vector? The simplest option is linear inter
 
 So instead of linear interpolation I used splines. There are many kinds of splines — Bézier, Hermite, Catmull-Rom, and so on — each with its own pros and cons. Among them I chose the Catmull-Rom spline, because it produces a smooth, natural curve from nothing more than the position values as input.
 
-![Catmull-Rom spline](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-12-08-IRENE%20%EC%95%84%EC%9D%B4%EB%A6%B0%20Like%20A%20Flower%20MV%20%EC%A0%9C%EC%9E%91%EA%B8%B0/Catmull-Rom_Spline.png?raw=true)
+![Catmull-Rom spline](/assets/2024-12-08-IRENE%20%EC%95%84%EC%9D%B4%EB%A6%B0%20Like%20A%20Flower%20MV%20%EC%A0%9C%EC%9E%91%EA%B8%B0/Catmull-Rom_Spline.png)
 
 Sample positions along this curve, feed them into the StyleGAN generator as input, and — ta-da — you get a video of a face morphing smoothly. Below is some example Catmull-Rom spline code.
 
@@ -96,7 +96,7 @@ But these generated faces couldn't just be anything I pleased. IRENE's face had 
 
 The simplest approach is to optimize the w value directly, but you can also use an encoder like [pSp](https://github.com/eladrich/pixel2style2pixel). In my case I went with optimization. A plain mean-squared-error (MSE) loss didn't fit well, so I added a perceptual loss using a pretrained [VGG16](https://pytorch.org/vision/main/models/generated/torchvision.models.vgg16.html).
 
-![irene](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-12-08-IRENE%20%EC%95%84%EC%9D%B4%EB%A6%B0%20Like%20A%20Flower%20MV%20%EC%A0%9C%EC%9E%91%EA%B8%B0/irene.jpeg?raw=true)
+![irene](/assets/2024-12-08-IRENE%20%EC%95%84%EC%9D%B4%EB%A6%B0%20Like%20A%20Flower%20MV%20%EC%A0%9C%EC%9E%91%EA%B8%B0/irene.jpeg)
 
 ## The Interface
 

@@ -8,7 +8,7 @@ tags:
   - Generative
 ref: dochi-doichi-douchi
 ---
-![image](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2025-06-04-%EB%8F%84%EC%B9%98%20%EB%8F%84%EC%9D%B4%EC%B9%98%20%EB%8F%84%EC%9A%B0%EC%B9%98/doecii.gif?raw=true)
+![image](/assets/2025-06-04-%EB%8F%84%EC%B9%98%20%EB%8F%84%EC%9D%B4%EC%B9%98%20%EB%8F%84%EC%9A%B0%EC%B9%98/doecii.gif)
 
 When you talk about the pop stars dominating the charts overseas right now, DOECHII is impossible to leave out. If you spend any time watching Shorts, you've almost certainly run into her signature track, "Anxiety," at least once.
 
@@ -37,7 +37,7 @@ Because I was treating typefaces as images, my training data needed to be indivi
 
 Why is it a problem if the glyph isn't centered? Honestly, since I wasn't trying to predict the exact form of a typeface, it's not a huge deal. It does affect generation quality, though. As the StyleGAN3 paper[^stylegan3] pointed out, StyleGAN2's[^stylegan2] architecture produces great output, but because of the padding in the convolution process, that quality ends up being position-dependent. And, more to the point, the off-center images bugged me to no end, so I started thinking about how to align the glyphs.
 
-![image](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2025-06-04-%EB%8F%84%EC%B9%98%20%EB%8F%84%EC%9D%B4%EC%B9%98%20%EB%8F%84%EC%9A%B0%EC%B9%98/position_map.gif?raw=true)
+![image](/assets/2025-06-04-%EB%8F%84%EC%B9%98%20%EB%8F%84%EC%9D%B4%EC%B9%98%20%EB%8F%84%EC%9A%B0%EC%B9%98/position_map.gif)
 
 The simple solution that came to mind was to multiply the binarized (0 or 1) pixel values of the text by the position corresponding to each pixel in the image (see the figure above), then take the average over x and y. This way, from an image with a black background, you can find the center of the white region (the parts that are 1, i.e. where the glyph is). As a bonus, computing the standard deviation tells you the glyph's width and height.
 

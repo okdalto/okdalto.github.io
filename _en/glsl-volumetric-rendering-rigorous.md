@@ -28,7 +28,7 @@ Polygons, however, are not the only kind of representation. Many representations
 
 "Voxel" is a portmanteau of "volume" and "pixel," and it refers to a grid structure in 3D space. Think of Minecraft. Each voxel carries physical properties (e.g., density, color, transparency), which makes it well suited to representing the complex internal state of an object. Building on this representation, let us look at how to compute and visualize the way all the data in space interacts with light.
 
-![All sorts of shape representations](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/3D_representations.jpg?raw=true)
+![All sorts of shape representations](/assets/2024-11-25%20Volumetric%20rendering/3D_representations.jpg)
 *A variety of shape representations. Clockwise from top-left: SDF, Voxel, Polygon, Splat.*
 
 ## Ray Integration ##
@@ -77,7 +77,7 @@ Now that we have the Riemann sum, we will implement it using the ray marching te
 
 As an aside, if you look into the [NeRF paper](https://arxiv.org/abs/2003.08934) you'll find that the very same ray integration equation appears there. That's because NeRF, too, is still doing volume rendering; it has merely replaced the volume-sampling function with a neural network.
 
-![Ray integration as it appears in the NeRF paper](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/nerf.jpg?raw=true)
+![Ray integration as it appears in the NeRF paper](/assets/2024-11-25%20Volumetric%20rendering/nerf.jpg)
 *The ray integration that appears in the NeRF paper*
 
 ## Scattering ##
@@ -142,7 +142,7 @@ When $g > 0$, forward scattering dominates.
 
 Conversely, when $g < 0$, backward scattering can be considered dominant.
 
-![Mie scattering phase function in the red-wavelength region](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/r10-Perp-Polar-LogA.gif?raw=true)
+![Mie scattering phase function in the red-wavelength region](/assets/2024-11-25%20Volumetric%20rendering/r10-Perp-Polar-LogA.gif)
 
 *The Mie scattering phase function in the red-wavelength region ($λ=0.65 μm$). It looks complicated at a glance, and indeed it is.*
 
@@ -154,7 +154,7 @@ Conversely, when $g < 0$, backward scattering can be considered dominant.
 
 What follows is an example of volume rendering implemented in GLSL, based on everything described above. You can see how this code behaves on [Shadertoy](https://www.shadertoy.com/view/MfKcWc).
 
-![The Shadertoy example](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/cloud.jpg?raw=true)
+![The Shadertoy example](/assets/2024-11-25%20Volumetric%20rendering/cloud.jpg)
 *The Shadertoy example*
 
 

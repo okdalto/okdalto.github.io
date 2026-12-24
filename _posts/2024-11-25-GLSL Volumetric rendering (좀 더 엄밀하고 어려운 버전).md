@@ -39,7 +39,7 @@ Voxel은 "Volume"과 "Pixel"의 합성어로, 3D 공간에서의 격자 구조�
 각 Voxel은 물리적 특성(예: 밀도, 색상, 투명도 등)을 나타내며, 이는 물체 내부의 복잡한 상태를 표현하는 데 적합하다. 
 이 Representation을 기반으로, 공간 내의 모든 데이터가 빛과 어떻게 상호작용하는지를 계산하여 화면에 시각화하는 방법을 알아보자.
 
-![이미지](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/3D_representations.jpg?raw=true)
+![이미지](/assets/2024-11-25%20Volumetric%20rendering/3D_representations.jpg)
 *다양한 Shape representation. 좌측 위부터 시계방향으로 SDF, Voxel, Polygon, Splat.*
 
 ## 광선 적분(Ray integration) ##
@@ -98,7 +98,7 @@ Ray marching은 말 그대로 광선이 카메라에서 출발해서 화면 안�
 사족을 달자면 [NeRF 논문](https://arxiv.org/abs/2003.08934)을 들여다보면 동일한 Ray integration 식이 등장하는 것을 확인할 수 있다. 
 NeRF 또한 볼륨 샘플링 함수를 뉴럴 네트워크로 대체했을 뿐이지, 여전히 Volume rendering을 다루고 있기 때문이다.
 
-![이미지](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/nerf.jpg?raw=true)
+![이미지](/assets/2024-11-25%20Volumetric%20rendering/nerf.jpg)
 *NeRF 논문에서 등장하는 Ray integration*
 
 ## Scattering ##
@@ -182,7 +182,7 @@ $g > 0$의 경우 Forward scattering이 우세하다.
 
 반대로, $g < 0$의 경우엔 Backward scattering이 우세하다고 볼 수 있다.
 
-![이미지](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/r10-Perp-Polar-LogA.gif?raw=true)
+![이미지](/assets/2024-11-25%20Volumetric%20rendering/r10-Perp-Polar-LogA.gif)
 
 *붉은 파장 ($λ=0.65 μm$) 영역에서의 Mie scattering phase function. 딱 봐도 복잡해 보인다.*
 
@@ -195,7 +195,7 @@ $g > 0$의 경우 Forward scattering이 우세하다.
 다음은 위에서 설명한 내용으로 GLSL로 구현된 Volume rendering의 예제이다. 
 본 코드가 어떻게 동작하는지는 [Shadertoy](https://www.shadertoy.com/view/MfKcWc)에서 확인할 수 있다.
 
-![이미지](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-11-25%20Volumetric%20rendering/cloud.jpg?raw=true)
+![이미지](/assets/2024-11-25%20Volumetric%20rendering/cloud.jpg)
 *Shadertoy 예제*
 
 

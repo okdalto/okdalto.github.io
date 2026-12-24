@@ -9,7 +9,7 @@ tags:
   - cloud
 ref: volume-rendering-path-tracing
 ---
-![Image](https://github.com/okdalto/okdalto.github.io/blob/master/assets/2024-12-21-Volume%20Rendering%20(Path%20Tracing)/volume_rendering.jpg?raw=true)
+![Image](/assets/2024-12-21-Volume%20Rendering%20(Path%20Tracing)/volume_rendering.jpg)
 
 In an earlier post I covered how to implement volume rendering with ray marching by simplifying the ray integral. That implementation assumed light arriving from a single direction only. In reality, though, it's more physically accurate to account for light arriving from every direction on the sphere at each scattering point.
 
