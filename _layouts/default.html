@@ -1,5 +1,16 @@
 <!DOCTYPE html>
-<html lang="{{ site.locale | default: 'en' | slice: 0,2 }}">
+{%- comment -%} pair_url = the same page in the other language: translation_url on pages, ref on posts {%- endcomment -%}
+{%- assign cur = page.lang | default: 'ko' -%}
+{%- assign pair_url = page.translation_url -%}
+{%- if pair_url == nil and page.ref -%}
+  {%- if cur == 'en' -%}
+    {%- assign match = site.posts | where: 'ref', page.ref | first -%}
+  {%- else -%}
+    {%- assign match = site.en | where: 'ref', page.ref | first -%}
+  {%- endif -%}
+  {%- assign pair_url = match.url -%}
+{%- endif %}
+<html lang="{{ cur }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,30 +28,43 @@
   </script>
   {%- assign page_title = page.title | default: site.title -%}
   <title>{% if page.title %}{{ page.title }} {{ site.title_separator | default: '·' }} {% endif %}{{ site.title }}</title>
-  {%- if page.excerpt or site.description %}
-  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+  {%- assign page_desc = page.excerpt | strip_html | strip_newlines | strip -%}
+  {%- if page_desc == "" and cur == 'en' -%}
+    {%- assign page_desc = site.description_en -%}
+  {%- elsif page_desc == "" -%}
+    {%- assign page_desc = site.description -%}
+  {%- endif -%}
+  {%- assign page_desc = page_desc | truncate: 160 | escape_once -%}
+  {%- comment -%} card image: the first image on the page, or the logo {%- endcomment -%}
+  {%- assign img_parts = content | split: '<img src="' -%}
+  {%- assign og_image = img_parts[1] | split: '"' | first -%}
+  {%- if og_image == nil or og_image contains '.svg' -%}
+    {%- assign og_image = '/assets/images/logo.png' -%}
+  {%- endif %}
+  <meta name="description" content="{{ page_desc }}">
+  <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="{% if cur == 'en' %}en_US{% else %}ko_KR{% endif %}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page_title | escape_once }}">
+  <meta property="og:description" content="{{ page_desc }}">
+  <meta property="og:image" content="{{ og_image | absolute_url }}">
+  {%- if pair_url %}
+  <link rel="alternate" hreflang="{{ cur }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{% if cur == 'en' %}ko{% else %}en{% endif %}" href="{{ pair_url | absolute_url }}">
   {%- endif %}
   <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=20260705">
   {%- feed_meta -%}
 </head>
 <body>
-  {%- assign cur = page.lang | default: 'ko' -%}
   {%- assign home_url = '/' -%}
   {%- if cur == 'en' %}{% assign home_url = '/en/' %}{% endif -%}
-  {%- assign other_url = page.translation_url -%}
-  {%- if other_url == nil and cur == 'en' -%}
-    {%- assign match = site.posts | where: 'ref', page.ref | first -%}
-    {%- assign other_url = match.url -%}
-  {%- elsif other_url == nil -%}
-    {%- assign match = site.en | where: 'ref', page.ref | first -%}
-    {%- assign other_url = match.url -%}
-  {%- endif -%}
   {%- if cur == 'en' -%}
-    {%- assign other_url = other_url | default: '/' -%}
+    {%- assign other_url = pair_url | default: '/' -%}
     {%- assign lang_label = '한국어' -%}
   {%- else -%}
-    {%- assign other_url = other_url | default: '/en/' -%}
+    {%- assign other_url = pair_url | default: '/en/' -%}
     {%- assign lang_label = 'EN' -%}
   {%- endif -%}
   <header class="site-header">
