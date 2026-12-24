@@ -64,7 +64,7 @@ ref: learning-and-what-does-not-change
 - 한국어: `/<카테고리 영문>/<ref>/` — `생각`→`thoughts`, `작업`→`work`, `개발`→`dev`
 - 영어: `/en/<ref>/`
 - 끝 슬래시 필수. 소문자 + 하이픈, ASCII만.
-- (예외) 2026-07-01 이전에 게시된 한국어 글 48편에는 `ref` 뒤에 `redirect_from`이 한 줄 더 있다.
+- (예외) 2026-07-01 이전에 게시된 한국어 글 48편에는 `ref` 뒤에 `redirect_from`이 한 줄 더 있다(주소가 두 번 바뀐 startup-teaser-code는 두 줄).
   permalink를 붙이기 전의 한글 주소(`/작업/컨볼루션-시각화-프로젝트/` 등)로 들어온 링크를
   새 주소로 넘기는 용도이며(`jekyll-redirect-from`), 지우지 않는다. 새 글에는 넣지 않는다.
   이미 게시한 글의 permalink를 바꿀 때만 옛 주소를 `redirect_from`에 추가한다.
